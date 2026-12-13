@@ -98,7 +98,12 @@ p:last-child{margin-bottom:0}
 <script>
 (function(){
   var S=function(label,cls,extra){return '<div class="slot '+(cls||'')+'">'+label+'</div>'};
-  var P=function(src,alt,cls){return '<div class="slot '+(cls||'')+'"><img src="'+src+'" alt="'+alt+'"></div>'};
+  var P=function(src,alt,cls,eager){
+    var base=src.replace(/\.[^.]+$/,'');
+    var uri=encodeURI(decodeURI(base));
+    var original=encodeURI(decodeURI(src));
+    return '<div class="slot '+(cls||'')+'"><img src="'+uri+'-1600.webp" srcset="'+uri+'-800.webp 800w, '+uri+'-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 900px) calc(100vw - 56px), 1104px" alt="'+alt+'" loading="eager" decoding="async"'+(eager?' fetchpriority="high"':'')+' onerror="this.onerror=null;this.removeAttribute(\'srcset\');this.src=\''+original+'\'"></div>'
+  };
   var N=function(title,text){return '<div class="note"><h3>'+title+'</h3><p class="ph">'+text+'</p></div>'};
   var Sec=function(h,body){return '<section class="sec"><h2>'+h+'</h2><div class="body">'+body+'</div></section>'};
   var T=function(t){return '<h1 class="title rise">'+t+'</h1>'};
@@ -107,15 +112,14 @@ p:last-child{margin-bottom:0}
   'home':
     '<h1 class="rise home-title">Jaxson<br>Chronister</h1>'+
     '<h3 class="subtitle">Personal Portfolio website made for showcasing work within Digital Photography 1</h3>'+
-    '<h5 class= "subsubtitle">DISCLAMER Images may take time to load due to file size </h5>'+
-    '<div class="mosaic">'+P('photos/bestphoto1.jpg','Best photo 1','land')+'<div class="stack">'+P('photos/bestphoto2.jpg','Best photo 2','land')+P('photos/bestphoto3.jpg','Best photo 3','land')+'</div></div>'+
+    '<div class="mosaic">'+P('photos/bestphoto1.jpg','Best photo 1','land',true)+'<div class="stack">'+P('photos/bestphoto2.jpg','Best photo 2','land')+P('photos/bestphoto3.jpg','Best photo 3','land')+'</div></div>'+
     '<div style="height:56px"></div>'+
     Sec('Welcome','<p class="intro">Welcome to my photography portfolio for photography 1.</p><p class="ph">Welcome to my portfolio! this webpage shows all of my past work in digitial photogrpahy 1.</p>')+
     Sec('What I love','<p class="ph">I love to photograph nature, specifically floral photography</p>'),
 
   'early-works':
     T('Early Works')+
-    Sec('Flat lay','<div class="pair">'+P('photos/flatlay.jpg','Flat lay photo','land')+N('Artist statement','Through the art of flat lay photography, my work explores the theme of balance between school and hobbies. I carefully collected objects that, when arranged together, tell a visual story about my daily routine and things that I enjoy. Each object was chosen for its personal significance; for example, the earbuds represent my love for music while the calculator is a symbol of my dedication towards school.<br><br>In composing my photograph, my main goal was to create a sense of balance. I paid close attention to filling the space & variety of objects to achieve this effect. The color palette of monochromatic colors was intentionally selected to evoke a feeling of unison and collectedness. One of the biggest challenges was finding a good backdrop and finding objects that worked together. Ultimately, I am pleased with the final image because it successfully captures my personality and identity. This project taught me how everyday objects can be elevated into art to communicate a narrative without words. I now have a much deeper appreciation for the importance of deliberate arrangement in creating an impactful photograph')+'</div>')+
+    Sec('Flat lay','<div class="g"><div class="s6">'+P('photos/flatlay.jpg','Flat lay photo','land')+'</div><div class="s6">'+N('Artist statement','Through the art of flat lay photography, my work explores the theme of balance between school and hobbies. I carefully collected objects that, when arranged together, tell a visual story about my daily routine and things that I enjoy. Each object was chosen for its personal significance; for example, the earbuds represent my love for music while the calculator is a symbol of my dedication towards school.<br><br>In composing my photograph, my main goal was to create a sense of balance. I paid close attention to filling the space & variety of objects to achieve this effect. The color palette of monochromatic colors was intentionally selected to evoke a feeling of unison and collectedness. One of the biggest challenges was finding a good backdrop and finding objects that worked together. Ultimately, I am pleased with the final image because it successfully captures my personality and identity. This project taught me how everyday objects can be elevated into art to communicate a narrative without words. I now have a much deeper appreciation for the importance of deliberate arrangement in creating an impactful photograph')+'</div></div>')+
     Sec('Manual digital photos',
       '<div class="pair">'+P('photos/maual%20dig%20photo1.jpg','Manual digital photo 1','land')+N('Reflection','Q1: What went well when you took your photos? What did you understand how to do?<br><br>A1: I found good competition and good exposure in my photos.')+'</div>'+
       '<div class="pair flip">'+P('photos/man%20dig%20photo%202.jpg','Manual digital photo 2','land')+N('Reflection','Q2: What is something you did not understand how to do? Create and ask questions:<br><br>A2: I did not understand how to change the aperture without going into the back screen and using the selector unlike other shortcuts like shutter speed ect<br><br>Q3: Why did you select these two photos to turn in?<br><br>A3: I chose the first photo because I really enjoyed how it looked, the second photo was merely just because it had settings that are different than my other photos while also displaying different rules of photography.')+'</div>'),
@@ -127,15 +131,15 @@ p:last-child{margin-bottom:0}
 
   'composition':
     T('Composition')+
-    Sec('Depth and basic composition','<div class="g"><div class="s6">'+S('Photo','wide')+'</div><div class="s3">'+S('Photo','land')+'</div><div class="s3">'+S('Photo','land')+'</div></div>'+N('Reflection','Add your reflection on the depth and basic composition photos.'))+
-    Sec('Advanced composition','<div class="g"><div class="s3">'+S('Photo','land')+'</div><div class="s3">'+S('Photo','land')+'</div><div class="s6">'+S('Photo','wide')+'</div></div>'+N('Reflection','Write a reflection on the advanced composition photos.'))+
-    Sec('Storytelling through composition','<div class="g"><div class="s2">'+S('Photo','land')+'</div><div class="s2">'+S('Photo','land')+'</div><div class="s2">'+S('Photo','land')+'</div></div>'+N('My choices','Explain the choices you made for these photos.')),
+    Sec('Depth and basic composition','<div class="g"><div class="s6">'+P('photos/basiccomp1.jpg','Pink flower photographed with bullseye composition','wide')+'</div><div class="s3">'+P('photos/basiccomp2.jpg','Orange flowers photographed with rule of thirds','land')+'</div><div class="s3">'+P('photos/basiccomp3.jpg','Trophy photographed with centered composition','land')+'</div></div>'+N('Reflection','These photos helped me practice basic composition. I used bullseye composition for the flower and trophy so the main subject was easy to see. For the orange flowers, I used the rule of thirds to place the flowers away from the center. I also used empty space and careful exposure so the subjects stood out.'))+
+    Sec('Advanced composition','<div class="g"><div class="s3">'+P('photos/advancedcomp1.jpg','Dark roof and wood creating leading lines','land')+'</div><div class="s3">'+P('photos/advanced comp2.jpg','Tall building photographed with symmetry','land')+'</div><div class="s3">'+P('photos/advanced comp3.jpg','Orange leaf with a bright bullseye focus','land')+'</div><div class="s3">'+P('photos/advancedcomp4.jpg','Plant silhouette framed by the sunset','land')+'</div></div>')+
+    Sec('Storytelling through composition','<div class="g"><div class="s2">'+P('photos/storytellcomp1.jpg','A single light surrounded by dark plant shapes','land')+'</div><div class="s2">'+P('photos/storytellcomp2.jpg','A single bubble isolated in a dark background','land')+'</div><div class="s2">'+P('photos/storytellcomp3.jpg','A Rubik cube isolated in a dark outdoor setting','land')+'</div></div>'+N('My choices','My theme is isolation. I used negative space to make each subject feel alone. I also used bullseye composition to put the viewer\'s attention on the main object. For the Rubik cube, I used the rule of thirds so it was not in the exact center. Dark backgrounds and focused lighting helped tell the same story in each photo: one small subject standing alone.')),
 
   'photoshop-practice':
     T('Photoshop Practice')+
-    Sec('Photoshop animal',S('Photoshop animal','wide'))+
-    Sec('Favorite project','<div class="pair flip">'+S('Favorite project','land')+N('Why it is my favorite','Add a few sentences about why this is your favorite project.')+'</div>')+
-    Sec('Reflection','<div class="note"><p class="ph">Add a brief reflection about Photoshop. You can take it from your 6.8 reflection.</p></div>')
+    Sec('Photoshop animal',P('photos/photoshopanimal.png','Photoshop animal project','wide'))+
+    Sec('Favorite project','<div class="pair flip">'+P('photos/photoshopbestwork.png','My favorite Photoshop project','land')+N('Why it is my favorite','This project is my favorite because I used Photoshop tools creatively to build a finished image. I enjoyed experimenting with the effects and learning how different tools can change the look of a photo.')+'</div>')+
+    Sec('Photoshop reflection on my best work','<div class="note"><p class="ph">The first thing I learned in Photoshop was some hotkeys to access tools instead of searching for them.<br><br>The biggest challenge I had with Photoshop was a lack of ideas and creativity.<br><br>I overcame it by finding references or by thinking about it more often.<br><br>The next thing that I would like to learn is color grading.<br><br>My favorite tool or option so far is tilt shift blur or blending modes.</p></div>')
   };
 
   var app=document.getElementById('app'),links=document.querySelectorAll('#nav a');
