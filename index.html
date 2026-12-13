@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jaxson Chronister</title>
+ 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f3f1; --text:#18191b; --muted:#6a6c72; --dmuted:#474a4e;  --line:#d9d9d5; --slot:#e6e6e2; --frame:rgba(24,25,27,.14);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#101113; --text:#f0f0f1; --muted:#9b9da4; --line:#25272b; --slot:#1b1c1f; --frame:rgba(240,240,241,.16); color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#101113; --text:#f0f0f1; --muted:#9b9da4; --line:#25272b; --slot:#1b1c1f; --frame:rgba(240,240,241,.16); color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--text);outline-offset:4px;border-radius:3px}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg)}
+.bar{max-width:1160px;margin:0 auto;padding:18px 28px;display:flex;align-items:baseline;justify-content:space-between;gap:28px}
+.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:-0.02em;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding:2px}
+nav::-webkit-scrollbar{display:none}
+nav a{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:500;white-space:nowrap;padding:2px 0;text-underline-offset:7px;text-decoration-thickness:2px}
+nav a:hover{color:var(--text)}
+nav a[aria-current="page"]{color:var(--text);text-decoration:underline}
+
+main{max-width:1160px;margin:0 auto;padding:48px 28px 120px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+h1{font-size:clamp(3.4rem,12vw,9rem);line-height:.88;letter-spacing:-0.055em;font-weight:800;margin:0 0 56px}
+.title{font-size:clamp(2.8rem,8.5vw,6.25rem);margin-bottom:40px}
+.home-title{margin-bottom:12px}
+h2{font-size:1.35rem;line-height:1.15;letter-spacing:-0.025em;font-weight:700;margin:0}
+h3{font-size:.9rem;font-weight:600;margin:0 0 6px}
+.subtitle{color:var(--muted);font-size:clamp(.9rem,1.8vw,1.1rem);margin:0 0 10px}
+.subsubtitle{color:var(--dmuted);font-size:clamp(.8rem,.9vw,.55rem);margin:0 0 40px}
+p{margin:0 0 1em;max-width:60ch}
+p:last-child{margin-bottom:0}
+.ph{color:var(--muted)}
+
+.page{display:none}
+.page.on{display:block}
+
+.slot{position:relative;background:var(--slot);border-radius:6px;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:.82rem;font-weight:500;aspect-ratio:4/3}
+.slot::before{content:"";position:absolute;inset:12px;border:1px solid var(--frame);border-radius:2px}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
+.wide{aspect-ratio:21/9}
+.land{aspect-ratio:4/3}
+
+.sec{display:grid;grid-template-columns:1fr;gap:22px;padding:56px 0;border-top:1px solid var(--line)}
+@media (min-width:900px){.sec{grid-template-columns:200px 1fr;gap:56px}.sec>h2{position:sticky;top:calc(80px + env(safe-area-inset-top,0px));align-self:start}}
+.body{display:grid;gap:44px;min-width:0}
+
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;align-items:start}
+.g>*{grid-column:span 6}
+@media (min-width:700px){.g>.s2{grid-column:span 2}.g>.s3{grid-column:span 3}.g>.s4{grid-column:span 4}}
+.g>.s2.land,.g>.s4.land{align-self:stretch}
+.elements-grid{grid-template-columns:2fr 1fr}
+.elements-grid>*{grid-column:auto}
+.elements-column{display:grid;gap:14px;align-content:start}
+
+.note{border-left:2px solid var(--text);padding-left:18px}
+.notes{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pair{display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:700px){.pair{grid-template-columns:3fr 2fr;gap:40px;align-items:end}.pair.flip{grid-template-columns:2fr 3fr}.pair.flip>.slot{order:2}}
+
+.mosaic{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:700px){.mosaic{grid-template-columns:2fr 1fr}.mosaic .stack{display:grid;grid-template-rows:1fr 1fr;gap:14px}.mosaic .stack .slot{aspect-ratio:auto}}
+.mosaic .stack{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (min-width:700px){.mosaic .stack{grid-template-columns:1fr}}
+.intro{font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.35;letter-spacing:-0.015em;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;max-width:30ch}
+@media (max-width:560px){.bar{padding:14px 18px}main{padding:32px 18px 96px}nav{gap:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#home">Portfolio</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#early-works">Early Works</a>
+      <a href="#elements-photos">Elements Photos</a>
+      <a href="#composition">Composition</a>
+      <a href="#photoshop-practice">Photoshop Practice</a>
+    </nav>
+  </div>
+</header>
+<main id="app"></main>
+
+<script>
+(function(){
+  var S=function(label,cls,extra){return '<div class="slot '+(cls||'')+'">'+label+'</div>'};
+  var P=function(src,alt,cls){return '<div class="slot '+(cls||'')+'"><img src="'+src+'" alt="'+alt+'"></div>'};
+  var N=function(title,text){return '<div class="note"><h3>'+title+'</h3><p class="ph">'+text+'</p></div>'};
+  var Sec=function(h,body){return '<section class="sec"><h2>'+h+'</h2><div class="body">'+body+'</div></section>'};
+  var T=function(t){return '<h1 class="title rise">'+t+'</h1>'};
+
+  var pages={
+  'home':
+    '<h1 class="rise home-title">Jaxson<br>Chronister</h1>'+
+    '<h3 class="subtitle">Personal Portfolio website made for showcasing work within Digital Photography 1</h3>'+
+    '<h5 class= "subsubtitle">DISCLAMER Images may take time to load due to file size </h5>'+
+    '<div class="mosaic">'+P('photos/bestphoto1.jpg','Best photo 1','land')+'<div class="stack">'+P('photos/bestphoto2.jpg','Best photo 2','land')+P('photos/bestphoto3.jpg','Best photo 3','land')+'</div></div>'+
+    '<div style="height:56px"></div>'+
+    Sec('Welcome','<p class="intro">Welcome to my photography portfolio for photography 1.</p><p class="ph">Welcome to my portfolio! this webpage shows all of my past work in digitial photogrpahy 1.</p>')+
+    Sec('What I love','<p class="ph">I love to photograph nature, specifically floral photography</p>'),
+
+  'early-works':
+    T('Early Works')+
+    Sec('Flat lay','<div class="pair">'+P('photos/flatlay.jpg','Flat lay photo','land')+N('Artist statement','Through the art of flat lay photography, my work explores the theme of balance between school and hobbies. I carefully collected objects that, when arranged together, tell a visual story about my daily routine and things that I enjoy. Each object was chosen for its personal significance; for example, the earbuds represent my love for music while the calculator is a symbol of my dedication towards school.<br><br>In composing my photograph, my main goal was to create a sense of balance. I paid close attention to filling the space & variety of objects to achieve this effect. The color palette of monochromatic colors was intentionally selected to evoke a feeling of unison and collectedness. One of the biggest challenges was finding a good backdrop and finding objects that worked together. Ultimately, I am pleased with the final image because it successfully captures my personality and identity. This project taught me how everyday objects can be elevated into art to communicate a narrative without words. I now have a much deeper appreciation for the importance of deliberate arrangement in creating an impactful photograph')+'</div>')+
+    Sec('Manual digital photos',
+      '<div class="pair">'+P('photos/maual%20dig%20photo1.jpg','Manual digital photo 1','land')+N('Reflection','Q1: What went well when you took your photos? What did you understand how to do?<br><br>A1: I found good competition and good exposure in my photos.')+'</div>'+
+      '<div class="pair flip">'+P('photos/man%20dig%20photo%202.jpg','Manual digital photo 2','land')+N('Reflection','Q2: What is something you did not understand how to do? Create and ask questions:<br><br>A2: I did not understand how to change the aperture without going into the back screen and using the selector unlike other shortcuts like shutter speed ect<br><br>Q3: Why did you select these two photos to turn in?<br><br>A3: I chose the first photo because I really enjoyed how it looked, the second photo was merely just because it had settings that are different than my other photos while also displaying different rules of photography.')+'</div>'),
+
+  'elements-photos':
+    T('Elements Photos')+
+    Sec('Photos','<div class="g elements-grid"><div class="elements-column">'+P('photos/element1.jpg','Element photo 1','land')+P('photos/element4.jpg','Element photo 4','wide')+'</div><div class="elements-column">'+P('photos/element2.jpg','Element photo 2','wide')+P('photos/element3.jpg','Element photo 3','land')+'</div></div>')+
+    Sec('Reflections','<div class="notes">'+N('Texture','I chose this photograph out of all my options for line because it best captures the idea of texture (dark side of the moon has most texture. Looking at it now, I\'m most proud of how the sharpness and detail turned out in the final image. A principle of design that I used well is negative space. I think the exposure is great for this image. I cropped it like this because without cropping, the subject was very small .')+N('pattern','This image is a key part of my series because it clearly shows the subject as well as the backlight of the image. What I like most about this specific photo is the the colors and stark contrast within the image.')+N('line','A principle of design that I used well is running off the screen. I think the exposure is good for the mood. I cropped it like this because negative space is important in this image to convey mood.')+N('Shape','A principle of design that I used well is filling the page. I think the exposure is a little bit low but good to emphasize the subject. I cropped it like this because it shows the subject in frame while also having negative space in the backround.')+'</div>'),
+
+  'composition':
+    T('Composition')+
+    Sec('Depth and basic composition','<div class="g"><div class="s6">'+S('Photo','wide')+'</div><div class="s3">'+S('Photo','land')+'</div><div class="s3">'+S('Photo','land')+'</div></div>'+N('Reflection','Add your reflection on the depth and basic composition photos.'))+
+    Sec('Advanced composition','<div class="g"><div class="s3">'+S('Photo','land')+'</div><div class="s3">'+S('Photo','land')+'</div><div class="s6">'+S('Photo','wide')+'</div></div>'+N('Reflection','Write a reflection on the advanced composition photos.'))+
+    Sec('Storytelling through composition','<div class="g"><div class="s2">'+S('Photo','land')+'</div><div class="s2">'+S('Photo','land')+'</div><div class="s2">'+S('Photo','land')+'</div></div>'+N('My choices','Explain the choices you made for these photos.')),
+
+  'photoshop-practice':
+    T('Photoshop Practice')+
+    Sec('Photoshop animal',S('Photoshop animal','wide'))+
+    Sec('Favorite project','<div class="pair flip">'+S('Favorite project','land')+N('Why it is my favorite','Add a few sentences about why this is your favorite project.')+'</div>')+
+    Sec('Reflection','<div class="note"><p class="ph">Add a brief reflection about Photoshop. You can take it from your 6.8 reflection.</p></div>')
+  };
+
+  var app=document.getElementById('app'),links=document.querySelectorAll('#nav a');
+  function show(){
+    var id=(location.hash||'#home').slice(1);
+    if(!pages[id])id='home';
+    app.innerHTML='<div class="page on">'+pages[id]+'</div>';
+    links.forEach(function(a){
+      if(a.getAttribute('href')==='#'+id){a.setAttribute('aria-current','page');a.scrollIntoView({inline:'center',block:'nearest'})}
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
+</body>
+</html>
